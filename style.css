@@ -1,0 +1,178 @@
+/* General Body and Main Content Styling */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); 
+    color: #fff;
+    /* Main change: Flexbox ka use poore body par */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* min-height ab bhi zaroori hai */
+    margin: 0;
+    padding: 0;
+    transition: background 0.5s ease;
+}
+
+.container {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(5px);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    margin: 20px auto;
+    max-width: 800px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    /* Flex-grow se main content expand hoga aur footer ko neeche dhakelega */
+    flex-grow: 1;
+}
+
+h1 {
+    font-size: 3.5em;
+    font-weight: 700;
+    color: #036ed9;
+    text-shadow: 0 0 10px #08d9d6, 0 0 20px #08d9d6;
+    margin-bottom: 10px;
+}
+
+p {
+    font-size: 1.2em;
+    margin-bottom: 25px;
+    color: #f0f0f0;
+}
+
+#startButton {
+    background-color: #ff2e63;
+    color: white;
+    padding: 15px 40px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.2em;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 15px #ff2e63;
+    transition: all 0.3s ease;
+}
+
+#startButton:hover {
+    background-color: #08d9d6;
+    box-shadow: 0 0 20px #08d9d6;
+    transform: scale(1.05);
+}
+
+/* Quote Container Styling */
+#quote-container {
+    width: 100%;
+    text-align: center;
+    padding: 15px 0;
+    background: rgba(15, 32, 39, 0.8);
+    backdrop-filter: blur(5px);
+    position: relative;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    z-index: 10;
+}
+
+#quote-text {
+    font-size: 1.2em;
+    font-style: italic;
+    color: #ffdd59;
+    margin: 0;
+    text-shadow: 0 0 8px #ffd369;
+    border-right: 2px solid rgba(255, 255, 255, 0.75);
+    white-space: nowrap;
+    overflow: hidden;
+    animation: blinkCursor 0.75s step-end infinite;
+}
+
+/* Cursor Blinking Animation */
+@keyframes blinkCursor {
+    from, to { border-color: transparent; }
+    50% { border-color: rgba(255, 255, 255, 0.75); }
+}
+
+/* Footer styling */
+.footer {
+    background: #0f2027;
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.footer-section {
+    flex: 1;
+    min-width: 200px;
+    margin: 15px;
+    text-align: left;
+}
+
+.footer-section h4 {
+    border-bottom: 2px solid #ff2e63;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+    display: inline-block;
+    color: #ffd369;
+}
+
+.footer-section p {
+    font-size: 0.9em;
+    line-height: 1.6;
+    color: #f0f0f0;
+}
+
+/* --- Responsive Design for Smaller Screens --- */
+
+/* For devices smaller than 768px (tablets and phones) */
+@media (max-width: 768px) {
+    .container {
+        padding: 30px;
+        margin: 20px;
+    }
+
+    h1 {
+        font-size: 2.5em;
+    }
+
+    p {
+        font-size: 1em;
+    }
+
+    #startButton {
+        padding: 12px 30px;
+        font-size: 1em;
+    }
+
+    #quote-text {
+        font-size: 1em;
+    }
+
+    .footer {
+        flex-direction: column;
+        padding: 20px 10px;
+    }
+
+    .footer-section {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+}
+
+/* For very small devices smaller than 480px (mobile phones) */
+@media (max-width: 480px) {
+    .container {
+        padding: 20px 10px;
+        border-radius: 10px;
+    }
+
+    h1 {
+        font-size: 1.8em;
+    }
+
+    #quote-text {
+        font-size: 0.9em;
+        white-space: normal;
+    }
+}
